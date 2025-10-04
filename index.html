@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PWA Demo — Emergências Cardiovasculares (Gestação)</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0F4C81">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin:0; background:#f7f9fc; color:#0b2239;}
+    header { background:#0F4C81; color:#fff; padding:16px 20px; }
+    main { padding:20px; max-width:900px; margin:0 auto; }
+    .card { background:#fff; border-radius:16px; padding:16px 20px; box-shadow:0 6px 18px rgba(0,0,0,.08); margin:16px 0; }
+    .btn { background:#0F4C81; color:#fff; border:none; padding:12px 16px; border-radius:10px; cursor:pointer; }
+    .btn:disabled { opacity:.6; cursor:not-allowed; }
+    .muted { color:#5a6b7b; font-size:14px; }
+    footer { text-align:center; padding:24px; color:#5a6b7b; }
+    ul.checklist { list-style:none; padding-left:0; }
+    ul.checklist li { margin:8px 0; }
+    .tag { display:inline-block; background:#e8f0fe; color:#0F4C81; padding:2px 8px; border-radius:999px; font-size:12px; margin-left:6px;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PWA Demo — Suporte Diagnóstico</h1>
+    <div class="muted">Protótipo instalável (Android/iOS/Desktop)</div>
+  </header>
+  <main>
+    <div class="card">
+      <h2>Checklist de Instalação</h2>
+      <ul class="checklist">
+        <li>1) <strong>HTTPS</strong> ativo no servidor.</li>
+        <li>2) <code>manifest.webmanifest</code> registrado e ícones presentes.</li>
+        <li>3) <strong>Service Worker</strong> registrado e ativo.</li>
+        <li>4) Teste o botão <em>Instalar</em> abaixo quando disponível.</li>
+      </ul>
+      <button id="installBtn" class="btn" disabled>Instalar aplicativo</button>
+      <p id="installHint" class="muted">Dica: no iOS, abra no Safari e use “Compartilhar” → “Adicionar à Tela de Início”.</p>
+    </div>
+
+    <div class="card">
+      <h2>Algoritmo de Triagem (exemplo simplificado)<span class="tag">DEMO</span></h2>
+      <p class="muted">Este é um exemplo apenas para validar navegação, offline e instalação. Substitua pela lógica real do seu app.</p>
+      <label>Sinais de alerta presentes?
+        <select id="alerta">
+          <option value="nao">Não</option>
+          <option value="sim">Sim</option>
+        </select>
+      </label>
+      <br><br>
+      <label>Pressão sistólica:
+        <input id="pas" type="number" placeholder="Ex.: 180">
+      </label>
+      <br><br>
+      <button class="btn" onclick="avaliar()">Avaliar risco</button>
+      <p id="resultado" class="muted"></p>
+    </div>
+
+    <div class="card">
+      <h2>Teste Offline</h2>
+      <p>Navegue algumas telas e depois ative <strong>Modo Avião</strong>. Esta página continuará disponível se o Service Worker estiver ativo.</p>
+    </div>
+  </main>
+
+  <footer>
+    PWA Demo • UFAL (projeto educacional) • <span id="swStatus">SW não registrado</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
